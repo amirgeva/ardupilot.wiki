@@ -8,6 +8,6 @@ With the Mission Planner:
 * Click find
 * Write  'SERIAL4'   (or other serial, according to usage)
 * Set the protocol to 31
-* Set the speed to the serial speed that will be used (e.g. 115200)
+* Set the speed to the serial speed that will be used (e.g. 115 for 115200)
 * Click write parameters
 
