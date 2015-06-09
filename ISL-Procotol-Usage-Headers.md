@@ -1,4 +1,32 @@
-Main header that implements the protocol usage is included here (with dependencies below):
+The 3 header files that implement the protocol usage are included here.  But first, a sample use code:
+
+    ISLProtocol p(64); // Intend to use 64 byte telemetry
+    ISLProtocol::Requests reqs(64); // must match previous line buffer size
+    ISLProtocol::Buffer cmd_buffer(64); // this one is always 64
+    reqs.set_request(0,ISLProtocol::REQ_PITCH);
+    reqs.set_request(0,ISLProtocol::REQ_ROLL);
+    reqs.set_request(0,ISLProtocol::REQ_YAW);
+    cmd_buffer.set_payload(reqs);
+    write_to_serial_port(cmd_buffer.get(),64);
+    ISLProtocol::TelemetryFields tf;
+    while (!done)
+    {
+      uint8_t buffer[MY_BUFFER_SIZE]; // This size is unimportant, any will do (not too big)
+      int actual_bytes_read = read_from_serial_port(buffer);
+      p.add_data(buffer,actual_bytes_read);
+      if (p.copy_telemetry(tf,reqs))
+      {
+        // do something with telemetry received
+      }
+      ISLProtocol::ChannelsOverride rc;
+      rc.set_chan(2,1500); // Set throttle to mid-range value
+      cmd_buffer.set_payload(rc);
+      write_to_serial_port(cmd_buffer.get(),64);
+    }
+
+
+
+= isl_prot3.h =
 
     #ifndef isl_prot3_h__
     #define isl_prot3_h__
@@ -260,7 +288,7 @@ Main header that implements the protocol usage is included here (with dependenci
     #endif // isl_prot3_h__
 
 
-The cyclic buffer data structure:
+= cyclic.h =
 
     #ifndef cyclic_h__
     #define cyclic_h__
@@ -354,7 +382,7 @@ The cyclic buffer data structure:
     #endif // cyclic_h__
 
 
-The mutex utilities:
+= threads.h =
 
     #ifndef H_THREADS
     #define H_THREADS
