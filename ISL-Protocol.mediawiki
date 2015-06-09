@@ -157,3 +157,29 @@ The message structure is as follows, where `N` is the buffer size:
 |(N-2)-(N-1)
 |CRC16 of bytes 0-(N-3)
 |}
+
+= Technical Notes =
+
+== CRC Calculation ==
+
+For a buffer of bytes, the CRC16 is calculated with code similar to the following:
+
+```
+uint16_t crc16(const uint8_t* buffer, int len)
+{
+  uint16_t crc=0xFFFF;
+  for(int i=0;i<len;++i)
+  {
+    crc ^= buffer[i];
+    for (int i = 0; i < 8; ++i)
+    {
+      if (crc & 1)
+        crc = (crc >> 1) ^ 0xA001;
+      else
+        crc = (crc >> 1);
+    }
+  }
+  return crc;
+}
+```
+
