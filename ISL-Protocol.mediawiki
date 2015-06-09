@@ -134,3 +134,26 @@ The firmware has a builtin failsafe so that not sending an override command for 
 |CRC16 of bytes 0-61
 |}
 
+= Telemetry =
+
+The protocol continuously sends telemetry messages on the serial link.  The initial setting is to send a 64 byte buffer with no requests, and therefore, no data (all 0) except for the header and crc.
+
+After receiving a valid Requests command, the next sent telemetry message will have the new buffer size and contain the requested fields in the data block.  The requester needs to retain the Requests structure in order to parse out the various fields from the data block.  The fields are stored sequentially according to the order they appear in the request message.
+
+The message structure is as follows, where `N` is the buffer size:
+
+{| class="wikitable"
+|+Telemetry Message Structure
+|-
+|Bytes
+|Value
+|-
+|0-3
+|0xFEEDBEEF
+|-
+|4-(N-3)
+|Data block
+|-
+|(N-2)-(N-1)
+|CRC16 of bytes 0-(N-3)
+|}
