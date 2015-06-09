@@ -5,4 +5,13 @@ By using one of the extra serial ports on the Pixhawk (e.g. Serial4), a companio
 
 The protocol includes a fixed 4 byte header, used for synchronization (in case of lost characters), and a CRC16 suffix to verify message correctness.
 
+## Commands
 Commands sent to the Pixhawk are always 64 bytes long, and currently contain either a Requests message or a RC-Override message.
+
+### Requests Command
+
++-----------+--------+
+| Bytes     | Value  |
++-----------+--------+
+|           |        |
++-----------+--------+
