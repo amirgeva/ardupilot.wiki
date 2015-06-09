@@ -32,3 +32,48 @@ Commands sent to the Pixhawk are always 64 bytes long, and currently contain eit
 |62-63
 |CRC16 of bytes 0-61
 |}
+
+The `Buffer Size` field sets the size of the buffer of telemetry that will send information back from the Pixhawk.
+For a typical connection speed of 115200, a 64 byte buffer takes about half of the bandwidth, which is a good value.
+
+The requests are one byte each and contain the index of the data field requested.  Here is a list of supported fields:
+
+{| class="wikitable"
+|+Requests Message Structure
+|-
+|Request
+|Description
+|-
+|0
+|No data (NOP)
+|-
+|1
+|Calculated Pitch angle (radians), 4 byte float value
+|-
+|2
+|Calculated Roll angle (radians), 4 byte float value
+|-
+|3
+|Calculated Yaw angle (radians), 4 byte float value
+|-
+|4
+|Altitude taken from Barometer (meters), 4 byte float value
+|-
+|5-12
+|RC in channels 1-8 values (PWM u-seconds), 2 byte unsigned short value
+|-
+|13
+|GPS Longitude, 4 byte float value
+|-
+|14
+|GPS Latitude, 4 byte float value
+|-
+|16
+|GPS Altitude, 4 byte float value
+|-
+|17
+|PX4Flow Velocity in X (meters/sec), 4 byte float value
+|-
+|18
+|PX4Flow Velocity in Y (meters/sec), 4 byte float value
+|}
