@@ -21,12 +21,15 @@ Commands sent to the Pixhawk are always 64 bytes long, and currently contain eit
 |0xFEEDBEEF
 |-
 |4-7
+|0x00000002
+|-
+|8-11
 |Buffer Size
 |-
-|8-39
+|12-43
 |Requests
 |-
-|40-61
+|44-61
 |Unused (0)
 |-
 |62-63
@@ -35,6 +38,8 @@ Commands sent to the Pixhawk are always 64 bytes long, and currently contain eit
 
 The `Buffer Size` field sets the size of the buffer of telemetry that will send information back from the Pixhawk.
 For a typical connection speed of 115200, a 64 byte buffer takes about half of the bandwidth, which is a good value.
+
+In order to calculate the required buffer size, sum the requested field sizes (from table below), and add 6 bytes for header and crc.
 
 The requests are one byte each and contain the index of the data field requested.  Here is a list of supported fields:
 
@@ -77,3 +82,55 @@ The requests are one byte each and contain the index of the data field requested
 |18
 |PX4Flow Velocity in Y (meters/sec), 4 byte float value
 |}
+
+
+
+## RC Override Command
+
+This command activates the Pixhawk RC Override feature that allows to override the stick value of any or all of the 8 input channels.  Setting a channel to 0 keeps its control in manual from the RC receiver.  Typical PWM values of ~1000 - ~2000 are used to override a channel.
+
+The firmware has a builtin failsafe so that not sending an override command for a full second will revert all channels to manual control.
+
+{| class="wikitable"
+|+Requests Message Structure
+|-
+|Bytes
+|Value
+|-
+|0-3
+|0xFEEDBEEF
+|-
+|4-7
+|0x00000001
+|-
+|8-9
+|Channel 1
+|-
+|10-11
+|Channel 2
+|-
+|12-13
+|Channel 3
+|-
+|14-15
+|Channel 4
+|-
+|16-17
+|Channel 5
+|-
+|18-19
+|Channel 6
+|-
+|20-21
+|Channel 7
+|-
+|22-23
+|Channel 8
+|-
+|24-61
+|Unused (0)
+|-
+|62-63
+|CRC16 of bytes 0-61
+|}
+
