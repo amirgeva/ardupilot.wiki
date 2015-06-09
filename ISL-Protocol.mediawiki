@@ -10,8 +10,24 @@ Commands sent to the Pixhawk are always 64 bytes long, and currently contain eit
 
 ### Requests Command
 
-+-----------+--------+
-| Bytes     | Value  |
-+-----------+--------+
-|           |        |
-+-----------+--------+
+{| class="wikitable"
+|+Message Structure
+|-
+|Bytes
+|Value
+|-
+|0-3
+|0xFEEDBEEF
+|-
+|4-7
+|Buffer Size
+|-
+|8-39
+|Requests
+|-
+|40-61
+|Unused (0)
+|-
+|62-63
+|CRC16 of bytes 0-61
+|}
