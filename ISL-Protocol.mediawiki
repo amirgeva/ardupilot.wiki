@@ -5,11 +5,11 @@ By using one of the extra serial ports on the Pixhawk (e.g. Serial4), a companio
 
 The protocol includes a fixed 4 byte header, used for synchronization (in case of lost characters), and a CRC16 suffix to verify message correctness.
 
-# Commands
+= Commands =
 Commands sent to the Pixhawk are always 64 bytes long, and currently contain either a Requests message or a RC-Override message.
 * Note that all multi-byte integers are little endian
 
-## Requests Command
+== Requests Command ==
 
 {| class="wikitable"
 |+Requests Message Structure
@@ -85,7 +85,7 @@ The requests are one byte each and contain the index of the data field requested
 
 
 
-## RC Override Command
+== RC Override Command ==
 
 This command activates the Pixhawk RC Override feature that allows to override the stick value of any or all of the 8 input channels.  Setting a channel to 0 keeps its control in manual from the RC receiver.  Typical PWM values of ~1000 - ~2000 are used to override a channel.
 
